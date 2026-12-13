@@ -1,0 +1,2 @@
+anthropic>=0.40
+imageio-ffmpeg>=0.5

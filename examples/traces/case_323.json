@@ -1,0 +1,182 @@
+{
+ "case_id": "case_323",
+ "mode": "agent",
+ "fallback_to_reference_planner": false,
+ "retrieval": [
+  "request case_323 campaign=campaign_01 as_of=2026-01-29 budget=120",
+  "retrieved scopes=2 deliveries=3 outcome_rows=8 secondary_rows=3 ad_limits=0 ab_rows=0 segments=0"
+ ],
+ "agent": {
+  "case_id": "case_323",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "turns": 5,
+  "seconds": 12.8,
+  "transcript": [
+   {
+    "turn": 1,
+    "stop_reason": "tool_use",
+    "say": null,
+    "tool_calls": [
+     {
+      "tool": "get_case_overview",
+      "input": "{}",
+      "result": "{\"brief\":\"# IKEA · Get the free wall-anchoring kit\\n\\n- **Campaign ID** `campaign_01`\\n\\n## What the campaign is about\\n\\nEncourage adults in New York City and Chicago who own an eligible IKEA chest of drawers or dresser to request a free wall-anchoring kit for missing or replacement hardware.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per unique, eligible, confirmed kit request.\\n- **Qua"
+     },
+     {
+      "tool": "get_performance",
+      "input": "{}",
+      "result": "{\"objective\":\"cost_per_outcome\",\"success_event\":\"confirmed_eligible_kit_request\",\"budget_usd\":120.0,\"pairs\":[{\"ad_id\":\"ad_01\",\"scope_id\":\"scope_490\",\"market\":\"New York City\",\"spend_usd\":111.83,\"qualifying_outcomes\":27,\"outcome_status\":\"confirmed\",\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.14},\"secondary\":{\"metric\":\"kit_eligibility_rejection_rate\",\"counts\":\"12/129\",\"rate_pct\":9.3,\"status\":\"conf"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "stop_reason": "tool_use",
+    "say": "Quickly verify report history for ad_01 NYC.",
+    "tool_calls": [
+     {
+      "tool": "get_report_history",
+      "input": "{\"delivery_id\": \"delivery_1061\"}",
+      "result": "{\"as_of\":\"2026-01-29\",\"outcome_snapshots\":[{\"report_id\":\"outcome-report_2196\",\"event\":\"kit_request_started\",\"count\":129,\"reported_on\":\"2026-01-19\",\"settles_on\":null,\"measurement_definition\":null},{\"report_id\":\"outcome-report_2197\",\"event\":\"confirmed_eligible_kit_request\",\"count\":23,\"reported_on\":\"2026-01-26\",\"settles_on\":null,\"measurement_definition\":\"Signed seven-day reconciliation. One eligible "
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "stop_reason": "tool_use",
+    "say": null,
+    "tool_calls": [
+     {
+      "tool": "get_report_history",
+      "input": "{\"delivery_id\": \"delivery_1062\"}",
+      "result": "{\"as_of\":\"2026-01-29\",\"outcome_snapshots\":[{\"report_id\":\"outcome-report_2198\",\"event\":\"kit_request_started\",\"count\":104,\"reported_on\":\"2026-01-19\",\"settles_on\":null,\"measurement_definition\":null},{\"report_id\":\"outcome-report_2199\",\"event\":\"confirmed_eligible_kit_request\",\"count\":17,\"reported_on\":\"2026-01-26\",\"settles_on\":null,\"measurement_definition\":\"Signed seven-day reconciliation. One eligible "
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "stop_reason": "tool_use",
+    "say": null,
+    "tool_calls": [
+     {
+      "tool": "submit_plan",
+      "input": "{\"allocations\": [{\"ad_variant_id\": \"ad_05\", \"scope_id\": \"scope_490\", \"allocation_usd\": 120}], \"rationale\": \"Fund the safety-message creative (ad_05) in New York City with the full $120. Its signed seven-day count is 17 requests, or $6.58 each, with a 9.6% rejection rate. The dresser-owner creative's…",
+      "result": "{\"accepted\":false,\"review\":[\"In scope_490, ad_01 passes the limit and ranks better on cost_per_outcome than ad_05, which you funded.\"],\"message\":\"Critic review before acceptance. Improve the plan, or if your plan is right (for example the question asks to hold money back), call submit_plan again unchanged and explain why in the rationale.\"}"
+     }
+    ]
+   },
+   {
+    "turn": 5,
+    "stop_reason": "tool_use",
+    "say": null,
+    "tool_calls": [
+     {
+      "tool": "submit_plan",
+      "input": "{\"allocations\": [{\"ad_variant_id\": \"ad_05\", \"scope_id\": \"scope_490\", \"allocation_usd\": 120}], \"rationale\": \"Fund the safety-message creative (ad_05) in New York City with the full $120. Its signed seven-day count is 17 requests, or $6.58 each. The dresser-owner creative's latest signed count is 13 (…",
+      "result": "{\"accepted\":true,\"unallocated_budget_usd\":0.0}"
+     }
+    ]
+   }
+  ],
+  "usage_per_turn": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 53,
+    "cache_creation_input_tokens": 413,
+    "cache_read_input_tokens": 4385,
+    "thinking_tokens": 0
+   },
+   {
+    "input_tokens": 2,
+    "output_tokens": 77,
+    "cache_creation_input_tokens": 1765,
+    "cache_read_input_tokens": 4798,
+    "thinking_tokens": 0
+   },
+   {
+    "input_tokens": 2,
+    "output_tokens": 99,
+    "cache_creation_input_tokens": 607,
+    "cache_read_input_tokens": 6563,
+    "thinking_tokens": 40
+   },
+   {
+    "input_tokens": 2,
+    "output_tokens": 617,
+    "cache_creation_input_tokens": 373,
+    "cache_read_input_tokens": 7170,
+    "thinking_tokens": 53
+   },
+   {
+    "input_tokens": 2,
+    "output_tokens": 615,
+    "cache_creation_input_tokens": 751,
+    "cache_read_input_tokens": 7543,
+    "thinking_tokens": 32
+   }
+  ],
+  "peer_ids": [
+   "ad_01",
+   "ad_05",
+   "delivery_1061",
+   "delivery_1062",
+   "delivery_1063",
+   "outcome-report_2196",
+   "outcome-report_2197",
+   "outcome-report_2198",
+   "outcome-report_2199",
+   "outcome-report_2200",
+   "outcome-report_2201",
+   "outcome-report_2202",
+   "outcome-report_5211"
+  ],
+  "from_local_cache": true
+ },
+ "tool_calls": 0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope_id": "scope_490",
+    "allocation_usd": 120
+   }
+  ],
+  "rationale": "Fund the safety-message creative (ad_05) in New York City with the full $120. Its signed seven-day count is 17 requests, or $6.58 each. The dresser-owner creative's latest signed count is 13 ($8.60 each), which replaces the earlier 23. The dashboard's 27 is an operational 14-day export with repeat households. Both ads pass the 12% rejection limit.",
+  "creative_recommendations": [],
+  "comparison_findings": [],
+  "proposed_tests": [],
+  "evidence": [
+   {
+    "source_id": "outcome-report_2200",
+    "detail": "Latest signed 7-day count for ad_01 NYC: 13, replaces 23"
+   },
+   {
+    "source_id": "outcome-report_5211",
+    "detail": "Dashboard 27 is rolling 14-day operational export with repeats; not valid for cost"
+   },
+   {
+    "source_id": "outcome-report_2199",
+    "detail": "Signed 7-day count for ad_05 NYC: 17"
+   },
+   {
+    "source_id": "secondary-report_1131",
+    "detail": "ad_05 rejection 10/104 = 9.6%"
+   },
+   {
+    "source_id": "secondary-report_1130",
+    "detail": "ad_01 rejection 12/129 = 9.3%"
+   }
+  ]
+ },
+ "allocations": [
+  {
+   "ad_variant_id": "ad_05",
+   "scope": {
+    "scope_id": "scope_490"
+   },
+   "allocation_usd": 120
+  }
+ ],
+ "unallocated_budget_usd": 0
+}

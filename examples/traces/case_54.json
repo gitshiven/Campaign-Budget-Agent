@@ -1,0 +1,131 @@
+{
+ "case_id": "case_54",
+ "mode": "agent",
+ "fallback_to_reference_planner": false,
+ "retrieval": [
+  "request case_54 campaign=campaign_09 as_of=2026-03-26 budget=160",
+  "retrieved scopes=2 deliveries=3 outcome_rows=7 secondary_rows=3 ad_limits=3 ab_rows=0 segments=0"
+ ],
+ "agent": {
+  "case_id": "case_54",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "turns": 3,
+  "seconds": 8.2,
+  "transcript": [
+   {
+    "turn": 1,
+    "stop_reason": "tool_use",
+    "say": null,
+    "tool_calls": [
+     {
+      "tool": "get_case_overview",
+      "input": "{}",
+      "result": "{\"brief\":\"# Samsung · Make the Galaxy switch feel easier\\n\\n- **Campaign ID** `campaign_09`\\n\\n## What the campaign is about\\n\\nIncrease Galaxy Z Fold8 orders from people switching from another phone brand in eligible California and Texas ZIP codes. The campaign focuses on keeping everyday conversations and file sharing easy through the switch.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost p"
+     },
+     {
+      "tool": "get_performance",
+      "input": "{}",
+      "result": "{\"objective\":\"max_confirmed_outcomes\",\"success_event\":\"retained_eligible_fold8_switcher_order\",\"budget_usd\":160.0,\"pairs\":[{\"ad_id\":\"ad_41\",\"scope_id\":\"scope_336\",\"market\":\"California\",\"spend_usd\":1453.08,\"qualifying_outcomes\":108,\"outcome_status\":\"confirmed\",\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":108},\"secondary\":{\"metric\":\"eligible_fold8_return_rate\",\"counts\":\"90/1180\",\"rate_pct\":7.6"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "stop_reason": "tool_use",
+    "say": "Ad41: 150/1453.08*108=11.15→11. Ad42: 71/1453.08*156=7.62→7. Choose ad41.",
+    "tool_calls": [
+     {
+      "tool": "submit_plan",
+      "input": "{\"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope_id\": \"scope_336\", \"allocation_usd\": 150}], \"rationale\": \"Book the $150 group-chat ad in California. Projected 11 retained orders (150/1453.08×108) versus 7 for the $71 Quick Share block (71/1453.08×156). Its return rate is 7.63% (90/1180), within th…",
+      "result": "{\"accepted\":false,\"review\":[\"In scope_336, ad_42 passes the limit and ranks better on max_confirmed_outcomes than ad_41, which you funded.\",\"$10 is unallocated while ad_42@scope_336 passes every rule and has spare capacity.\"],\"message\":\"Critic review before acceptance. Improve the plan, or if your plan is right (for example the question asks to hold money back), call submit_plan again unchanged an"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "stop_reason": "tool_use",
+    "say": null,
+    "tool_calls": [
+     {
+      "tool": "submit_plan",
+      "input": "{\"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope_id\": \"scope_336\", \"allocation_usd\": 150}], \"rationale\": \"Book the $150 group-chat ad in California. Projected 11 retained orders (150/1453.08×108) versus 7 for the $71 Quick Share block (71/1453.08×156). Its return rate is 7.63% (90/1180), within th…",
+      "result": "{\"accepted\":true,\"unallocated_budget_usd\":10.0}"
+     }
+    ]
+   }
+  ],
+  "usage_per_turn": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 53,
+    "cache_creation_input_tokens": 417,
+    "cache_read_input_tokens": 4385,
+    "thinking_tokens": 0
+   },
+   {
+    "input_tokens": 2,
+    "output_tokens": 451,
+    "cache_creation_input_tokens": 2186,
+    "cache_read_input_tokens": 4802,
+    "thinking_tokens": 0
+   },
+   {
+    "input_tokens": 2,
+    "output_tokens": 479,
+    "cache_creation_input_tokens": 615,
+    "cache_read_input_tokens": 6988,
+    "thinking_tokens": 51
+   }
+  ],
+  "peer_ids": [
+   "ad_41",
+   "ad_42",
+   "delivery_825",
+   "delivery_826",
+   "delivery_827",
+   "outcome-report_1650",
+   "outcome-report_1651",
+   "outcome-report_1652",
+   "outcome-report_1653",
+   "outcome-report_1654",
+   "outcome-report_1655",
+   "outcome-report_1656"
+  ],
+  "from_local_cache": true
+ },
+ "tool_calls": 0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_336",
+    "allocation_usd": 150
+   }
+  ],
+  "rationale": "Book the $150 group-chat ad in California. Projected 11 retained orders (150/1453.08×108) versus 7 for the $71 Quick Share block (71/1453.08×156). Its return rate is 7.63% (90/1180), within the 10% limit. Only one complete block is allowed, so $10 stays unallocated. The critic's raw-outcome ranking ignores block price.",
+  "creative_recommendations": [],
+  "comparison_findings": [],
+  "proposed_tests": [],
+  "evidence": [
+   {
+    "source_id": "ad-limit_713",
+    "detail": "Signed $150 block supersedes the $156 provisional quote"
+   },
+   {
+    "source_id": "ad-limit_715",
+    "detail": "Signed $71 block for the Quick Share ad"
+   }
+  ]
+ },
+ "allocations": [
+  {
+   "ad_variant_id": "ad_41",
+   "scope": {
+    "scope_id": "scope_336"
+   },
+   "allocation_usd": 150
+  }
+ ],
+ "unallocated_budget_usd": 10
+}

@@ -1,0 +1,16 @@
+.env
+*.env
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+code/.llm_cache/
+code/runs/
+code/traces/
+output*.csv
+*.zip
+submission-stage/
+dataset/
+.DS_Store
+.vscode/

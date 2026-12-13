@@ -1,0 +1,162 @@
+{
+ "case_id": "case_639",
+ "mode": "agent",
+ "fallback_to_reference_planner": false,
+ "retrieval": [
+  "request case_639 campaign=campaign_16 as_of=2026-05-22 budget=150",
+  "retrieved scopes=3 deliveries=4 outcome_rows=8 secondary_rows=4 ad_limits=0 ab_rows=3 segments=0"
+ ],
+ "agent": {
+  "case_id": "case_639",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "turns": 4,
+  "seconds": 14.7,
+  "transcript": [
+   {
+    "turn": 1,
+    "stop_reason": "tool_use",
+    "say": null,
+    "tool_calls": [
+     {
+      "tool": "get_case_overview",
+      "input": "{}",
+      "result": "{\"brief\":\"# Amul · Bring people to a new Amul parlour\\n\\n- **Campaign ID** `campaign_16`\\n\\n## What the campaign is about\\n\\nBring nearby shoppers into participating Amul parlours in Parbhani and Nashik, Maharashtra, and turn those visits into paid in-store purchases.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per verified in-store purchase.\\n- **Qualifying outcome** One eligible paid pur"
+     },
+     {
+      "tool": "get_performance",
+      "input": "{}",
+      "result": "{\"objective\":\"cost_per_outcome\",\"success_event\":\"verified_eligible_in_store_purchase\",\"budget_usd\":150.0,\"pairs\":[{\"ad_id\":\"ad_188\",\"scope_id\":\"scope_1455\",\"market\":\"Nashik\",\"spend_usd\":115.62,\"qualifying_outcomes\":27,\"outcome_status\":\"confirmed\",\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.28},\"secondary\":{\"metric\":\"invalid_campaign_code_rate\",\"counts\":\"9/107\",\"rate_pct\":8.41,\"status\":\"confirme"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "stop_reason": "tool_use",
+    "say": null,
+    "tool_calls": [
+     {
+      "tool": "inspect_creative",
+      "input": "{\"ad_id\": \"ad_188\"}",
+      "result": "{\"ad_id\": \"ad_188\", \"brand\": \"Amul\", \"source\": \"campaign\", \"copy\": \"\\u092a\\u0902\\u091a\\u0935\\u091f\\u0940, \\u0928\\u093e\\u0936\\u093f\\u0915\\u092e\\u0927\\u094d\\u092f\\u0947 \\u0906\\u0939\\u093e\\u0924? \\u0905\\u092e\\u0942\\u0932 \\u0938\\u094d\\u0915\\u0942\\u092a\\u093f\\u0902\\u0917 \\u092a\\u093e\\u0930\\u094d\\u0932\\u0930\\u0932\\u093e \\u092d\\u0947\\u091f \\u0926\\u094d\\u092f\\u093e \\u0906\\u0923\\u093f \\u0915\\u093e\\u0909\\u0 [image]"
+     },
+     {
+      "tool": "get_ab_test",
+      "input": "{\"comparison_id\": \"ab-test_639\"}",
+      "result": "{\"comparison_id\":\"ab-test_639\",\"changed_element\":\"This is the Amul control in Nashik. Arm B contains the change. Primary ad copy language from English to Marathi. The caption opens with “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” The button reads “Learn more”.\",\"held_fixed\":\"The Amul control ran on Facebook feed in Nashik on 2026-05-11. Both arms shar"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "stop_reason": "tool_use",
+    "say": null,
+    "tool_calls": [
+     {
+      "tool": "submit_plan",
+      "input": "{\"allocations\": [], \"rationale\": \"Nothing goes live; the full $150 stays unallocated. The locked storefront image shows a Waluj, Sambhajinagar address, not Panchvati. Production rules allow only a correct-location or no-address creative, and no alternate artwork is approved. The Marathi copy is the …",
+      "result": "{\"accepted\":false,\"review\":[\"$150 is unallocated while ad_188@scope_1455 passes every rule and has spare capacity.\"],\"message\":\"Critic review before acceptance. Improve the plan, or if your plan is right (for example the question asks to hold money back), call submit_plan again unchanged and explain why in the rationale.\"}"
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "stop_reason": "tool_use",
+    "say": null,
+    "tool_calls": [
+     {
+      "tool": "submit_plan",
+      "input": "{\"allocations\": [], \"rationale\": \"Nothing goes live; the full $150 stays unallocated by choice. The locked storefront image shows a Waluj, Sambhajinagar address, not Panchvati. Production rules allow only a correct-location or no-address creative, and no alternate artwork is approved. Marathi copy p…",
+      "result": "{\"accepted\":true,\"unallocated_budget_usd\":150.0}"
+     }
+    ]
+   }
+  ],
+  "usage_per_turn": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 53,
+    "cache_creation_input_tokens": 423,
+    "cache_read_input_tokens": 4385,
+    "thinking_tokens": 0
+   },
+   {
+    "input_tokens": 2,
+    "output_tokens": 112,
+    "cache_creation_input_tokens": 2123,
+    "cache_read_input_tokens": 4808,
+    "thinking_tokens": 0
+   },
+   {
+    "input_tokens": 2,
+    "output_tokens": 1015,
+    "cache_creation_input_tokens": 1583,
+    "cache_read_input_tokens": 6931,
+    "thinking_tokens": 121
+   },
+   {
+    "input_tokens": 2,
+    "output_tokens": 903,
+    "cache_creation_input_tokens": 1140,
+    "cache_read_input_tokens": 8514,
+    "thinking_tokens": 0
+   }
+  ],
+  "peer_ids": [
+   "ad_188",
+   "ad_71",
+   "ad_72",
+   "delivery_2472",
+   "delivery_2473",
+   "delivery_2474",
+   "delivery_2475",
+   "outcome-report_5179",
+   "outcome-report_5180",
+   "outcome-report_5181",
+   "outcome-report_5182",
+   "outcome-report_5183",
+   "outcome-report_5184",
+   "outcome-report_5185",
+   "outcome-report_5186"
+  ],
+  "from_local_cache": true
+ },
+ "tool_calls": 0,
+ "final_plan": {
+  "allocations": [],
+  "rationale": "Nothing goes live; the full $150 stays unallocated by choice. The locked storefront image shows a Waluj, Sambhajinagar address, not Panchvati. Production rules allow only a correct-location or no-address creative, and no alternate artwork is approved. Marathi copy performs better ($4.28 vs $7.23, 8.41% invalid codes) but can't run with this image.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_188",
+    "element": "Footer address text",
+    "proposed_change": "After the deadline, swap the footer for the Panchvati, Nashik parlour address or remove it. Keep the Marathi copy and the Learn more CTA. Scene: same storefront photo, headline 'Your favourite flavours, now closer to you.'",
+    "reason": "The image shows a Sambhajinagar address, which conflicts with the Panchvati copy.",
+    "reference": "PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR-431136",
+    "source_id": "ad_188 creative"
+   }
+  ],
+  "comparison_findings": [
+   {
+    "comparison_id": "ab-test_639",
+    "finding": "Only the copy language changed, from English to Marathi. Audience, placement, date, image, offer, CTA and spend ($115.62 per arm) were held fixed. English ad_71: 16 verified purchases, $7.23 each, invalid codes 10/109 = 9.17%. Marathi ad_188: 27 purchases, $4.28 each, 9/107 = 8.41%. Both meet the 10% limit. The test credits Marathi copy for the lift, but it says nothing about the address in the image. It does not make the image deployable, so the plan is unchanged: no spend."
+   }
+  ],
+  "proposed_tests": [],
+  "evidence": [
+   {
+    "source_id": "ad_188 creative",
+    "detail": "The image footer shows a Waluj, Sambhajinagar address, which is not Panchvati."
+   },
+   {
+    "source_id": "brief",
+    "detail": "The account's production rule is that the image is locked and no crop, alternate artwork or text-only version is approved."
+   },
+   {
+    "source_id": "ab-test_639",
+    "detail": "A copy-language-only test in Nashik, run on the same image."
+   }
+  ]
+ },
+ "allocations": [],
+ "unallocated_budget_usd": 150
+}

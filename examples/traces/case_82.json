@@ -1,0 +1,173 @@
+{
+ "case_id": "case_82",
+ "mode": "agent",
+ "fallback_to_reference_planner": false,
+ "retrieval": [
+  "request case_82 campaign=campaign_29 as_of=2026-10-06 budget=125",
+  "retrieved scopes=2 deliveries=2 outcome_rows=4 secondary_rows=2 ad_limits=3 ab_rows=0 segments=0"
+ ],
+ "agent": {
+  "case_id": "case_82",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "turns": 3,
+  "seconds": 16.5,
+  "transcript": [
+   {
+    "turn": 1,
+    "stop_reason": "tool_use",
+    "say": null,
+    "tool_calls": [
+     {
+      "tool": "get_case_overview",
+      "input": "{}",
+      "result": "{\"brief\":\"# Cursor · Get developers to review their first Cursor agent change\\n\\n- **Campaign ID** `campaign_29`\\n\\n## What the campaign is about\\n\\nGet developers in the US Northeast and on the West Coast to review their first tested Cursor agent change in a supplied starter repository.\\n\\n## Success criteria\\n\\n- **Primary metric** Cost per first verified agent-change review.\\n- **Qualifying out"
+     },
+     {
+      "tool": "get_performance",
+      "input": "{}",
+      "result": "{\"objective\":\"cost_per_outcome\",\"success_event\":\"first_submitted_review_of_passing_agent_change\",\"budget_usd\":125.0,\"pairs\":[{\"ad_id\":\"ad_135\",\"scope_id\":\"scope_1381\",\"market\":\"Northeast\",\"spend_usd\":407.45,\"qualifying_outcomes\":80,\"outcome_status\":\"confirmed\",\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09},\"secondary\":{\"metric\":\"first_exercise_test_failure_rate\",\"counts\":\"60/660\",\"rate_pct\":9."
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "stop_reason": "tool_use",
+    "say": null,
+    "tool_calls": [
+     {
+      "tool": "submit_plan",
+      "input": "{\"allocations\": [{\"ad_variant_id\": \"ad_135\", \"scope_id\": \"scope_1381\", \"allocation_usd\": 72}, {\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_1382\", \"allocation_usd\": 38}], \"rationale\": \"$110 can go into next week's budget, the current shared cap. The other $15 stays unallocated. The Northeast ad (ad…",
+      "result": "{\"accepted\":false,\"review\":[\"$15 is unallocated while ad_136@scope_1382 passes every rule and has spare capacity.\"],\"message\":\"Critic review before acceptance. Improve the plan, or if your plan is right (for example the question asks to hold money back), call submit_plan again unchanged and explain why in the rationale.\"}"
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "stop_reason": "tool_use",
+    "say": null,
+    "tool_calls": [
+     {
+      "tool": "submit_plan",
+      "input": "{\"allocations\": [{\"ad_variant_id\": \"ad_135\", \"scope_id\": \"scope_1381\", \"allocation_usd\": 72}, {\"ad_variant_id\": \"ad_136\", \"scope_id\": \"scope_1382\", \"allocation_usd\": 38}], \"rationale\": \"$110 can go into next week's budget, because the current shared cap is $110, not $133. The other $15 stays unalloc…",
+      "result": "{\"accepted\":true,\"unallocated_budget_usd\":15.0}"
+     }
+    ]
+   }
+  ],
+  "usage_per_turn": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 53,
+    "cache_creation_input_tokens": 443,
+    "cache_read_input_tokens": 4385,
+    "thinking_tokens": 0
+   },
+   {
+    "input_tokens": 2,
+    "output_tokens": 1052,
+    "cache_creation_input_tokens": 1749,
+    "cache_read_input_tokens": 4828,
+    "thinking_tokens": 100
+   },
+   {
+    "input_tokens": 2,
+    "output_tokens": 1016,
+    "cache_creation_input_tokens": 1192,
+    "cache_read_input_tokens": 6577,
+    "thinking_tokens": 35
+   }
+  ],
+  "peer_ids": [
+   "ad_135",
+   "ad_136",
+   "delivery_2376",
+   "delivery_2377",
+   "outcome-report_4987",
+   "outcome-report_4988",
+   "outcome-report_4989",
+   "outcome-report_4990"
+  ],
+  "from_local_cache": true
+ },
+ "tool_calls": 0,
+ "final_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_1381",
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_1382",
+    "allocation_usd": 38
+   }
+  ],
+  "rationale": "$110 can go into next week's budget, because the current shared cap is $110, not $133. The other $15 stays unallocated: more would break that cap. The Northeast ad (ad_135) gets its $72 limit: $5.09 per review, 9.09% failure. The West Coast ad (ad_136) gets $38: $8.15 per review, 10.47% failure. Both pass the 12% limit. The test waits for approval.",
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "Opening before demo preview",
+    "proposed_change": "Variant B: open with a passing-test result card (green 'all exercise tests passed' on the starter repo), then the demo preview. Headline: 'Your agent's change passed. Now review it.' CTA: Sign Up. Control is the current ad with the demo first.",
+    "reason": "The draft question is whether to show a passing result before the demo. No past comparison isolates this.",
+    "reference": "ad_136 copy: 'Check that the assigned change passes the exercise tests'",
+    "source_id": "ad_136"
+   }
+  ],
+  "comparison_findings": [],
+  "proposed_tests": [
+   {
+    "arms": [
+     "Control: demo preview first",
+     "Variant: passing test result shown before demo preview"
+    ],
+    "varied": [
+     "Order: passing result before demo"
+    ],
+    "held_fixed": [
+     "Audience",
+     "Market and placement",
+     "Budget per arm",
+     "Copy and CTA"
+    ],
+    "decision_rule": "Switch if the variant's cost per first submitted review is lower and first exercise test failure rate stays <= 12% after both arms settle. Run only after approval; the $15 left is too small to fund it now.",
+    "estimated_cost_usd": null,
+    "available_for_test_usd": 15,
+    "fits_budget": false,
+    "fits_deadline": false
+   }
+  ],
+  "evidence": [
+   {
+    "source_id": "brief/limits",
+    "detail": "The shared cap effective 2026-10-05 is $110, which replaces the $133 cap. The per-ad limits are $72 for ad_135 and $53 for ad_136."
+   },
+   {
+    "source_id": "outcome-report_4988",
+    "detail": "ad_135 has 80 confirmed reviews at $5.09 each."
+   },
+   {
+    "source_id": "secondary-report_2388",
+    "detail": "ad_136 has a 10.47% failure rate, which is within the 12% limit."
+   }
+  ]
+ },
+ "allocations": [
+  {
+   "ad_variant_id": "ad_135",
+   "scope": {
+    "scope_id": "scope_1381"
+   },
+   "allocation_usd": 72
+  },
+  {
+   "ad_variant_id": "ad_136",
+   "scope": {
+    "scope_id": "scope_1382"
+   },
+   "allocation_usd": 38
+  }
+ ],
+ "unallocated_budget_usd": 15
+}
